@@ -36,9 +36,12 @@ public class Main {
                     opFive(listDouble);
                     break;
                 case 6:
-                    opSix(listSingle, listDouble, listCircle);
+                    opSix(listDouble);
                     break;
                 case 7:
+                    opSeven(listSingle, listDouble, listCircle);
+                    break;
+                case 8:
                     System.out.println("Goodbye!");
                     break;
                 default:
@@ -54,9 +57,10 @@ public class Main {
         System.out.println("2. Register Double List");
         System.out.println("3. Register Circle list");
         System.out.println("4. Print all Lists");
-        System.out.println("5. Prev (Double List)");
-        System.out.println("6. Delete");
-        System.out.println("7. Exit");
+        System.out.println("5. next (Double List)");
+        System.out.println("6. prev (Double List)");
+        System.out.println("7. Delete");
+        System.out.println("8. Exit");
     }
 
     static void loadLists(SingLinkedList<String> listSingle, DobleLinkedList<String> listDouble, CircleLinked<String> listCircle) {
@@ -118,7 +122,6 @@ public class Main {
         System.out.println("Lista Circular:");
         listCircle.print();
     }
-
     static void opFive(DobleLinkedList<String> listDouble) {
         String previous = listDouble.prev();
         if (previous != null) {
@@ -127,8 +130,16 @@ public class Main {
             System.out.println("No hay nodo anterior.");
         }
     }
+    static void opSix(DobleLinkedList<String> listDouble) {
+        String previous = listDouble.prev();
+        if (previous != null) {
+            System.out.println("Nodo anterior: " + previous);
+        } else {
+            System.out.println("No hay nodo anterior.");
+        }
+    }
 
-    static void opSix(SingLinkedList<String> listSingle, DobleLinkedList<String> listDouble, CircleLinked<String> listCircle) {
+    static void opSeven(SingLinkedList<String> listSingle, DobleLinkedList<String> listDouble, CircleLinked<String> listCircle) {
         System.out.print("¿De cuál lista quieres eliminar un dato? (1 = Simple, 2 = Doble, 3 = Circular): ");
         int opcion = Integer.parseInt(lector.nextLine());
 
